@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>★ Downloads ★</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+      background: #0a0015;
+      color: #fff;
+    }
+    .starfield {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, #ff9, transparent),
+        radial-gradient(2px 2px at 50px 160px, #9ff, transparent),
+        radial-gradient(2px 2px at 90px 40px, #f9f, transparent),
+        radial-gradient(2px 2px at 130px 80px, #fff, transparent);
+      background-size: 200px 200px;
+      animation: starScroll 30s linear infinite;
+    }
+    @keyframes starScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: -200px -200px; }
+    }
+    .scanlines {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    }
+    .frame {
+      position: fixed; inset: 12px; z-index: 1;
+      border: 4px solid transparent;
+      background: linear-gradient(#0a0015, #0a0015) padding-box,
+        linear-gradient(90deg, #f0f, #0ff, #ff0, #f0f) border-box;
+      background-size: 400% 400%;
+      animation: borderGlow 4s ease infinite;
+    }
+    @keyframes borderGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .site-nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 20px;
+      background: linear-gradient(180deg, #220033 0%, #0a0015 100%);
+      border: 2px solid #f0f; border-radius: 4px;
+      box-shadow: 0 0 15px rgba(255,0,255,0.4);
+    }
+    .site-nav a {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem; color: #0ff; text-decoration: none; padding: 4px 8px;
+    }
+    .site-nav a:hover { color: #ff0; text-shadow: 0 0 8px #ff0; }
+    .site-nav a.active { color: #ff0; text-shadow: 0 0 8px #ff0; }
+    .nav-sep { color: #f0f; font-size: 0.6rem; }
+    .content {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 80px 20px 20px; text-align: center;
+    }
+    .page-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1rem, 3.5vw, 1.6rem);
+      margin-bottom: 24px;
+      color: #0f0;
+      text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+    }
+    .download-list {
+      list-style: none; max-width: 400px;
+    }
+    .download-list li {
+      margin: 12px 0;
+      padding: 12px 20px;
+      background: #220033;
+      border: 2px solid #0ff;
+      text-align: left;
+    }
+    .download-list a {
+      color: #0ff;
+      text-decoration: underline;
+    }
+    .download-list a:hover { color: #ff0; }
+    .download-list .size { color: #9f9; font-size: 0.8rem; }
+    .page-animation-box {
+      width: 280px; height: 200px;
+      margin: 20px auto;
+      background: #0a0015;
+      border: 3px solid #0ff;
+      box-shadow: 0 0 25px rgba(0,255,255,0.5), inset 0 0 20px rgba(0,0,0,0.5);
+      overflow: hidden;
+      animation: boxPop 0.6s ease-out;
+    }
+    .page-animation-box canvas { display: block; width: 100%; height: 100%; }
+    @keyframes boxPop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield"></div>
+  <canvas id="canvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0.5;"></canvas>
+  <div class="frame"></div>
+  <div class="scanlines"></div>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <span class="nav-sep">|</span>
+    <a href="animations.html">Animations</a>
+    <span class="nav-sep">|</span>
+    <a href="downloads.html" class="active">Downloads</a>
+    <span class="nav-sep">|</span>
+    <a href="guestbook.html">Guestbook</a>
+  </nav>
+  <div class="content">
+    <h1 class="page-title">★ DOWNLOADS ★</h1>
+    <p style="color:#ff9; margin-bottom:12px;">Get cool stuff here!!!</p>
+    <div class="page-animation-box">
+      <canvas id="pageAnim" width="280" height="200"></canvas>
+    </div>
+    <ul class="download-list">
+      <li><a href="#">wallpaper.zip</a> <span class="size">(1.2 MB)</span></li>
+      <li><a href="#">screensaver.exe</a> <span class="size">(456 KB)</span></li>
+      <li><a href="#">midi_collection.zip</a> <span class="size">(3.4 MB)</span></li>
+      <li><a href="#">icons_pack.zip</a> <span class="size">(890 KB)</span></li>
+    </ul>
+  </div>
+  <script src="animation.js"></script>
+  <script>
+    (function() {
+      var c = document.getElementById('pageAnim');
+      if (!c) return;
+      var ctx = c.getContext('2d');
+      var files = [];
+      for (var i = 0; i < 5; i++) {
+        files.push({
+          x: 40 + i * 55,
+          y: -30 - i * 45,
+          w: 36,
+          h: 44,
+          speed: 1.2 + Math.random() * 0.8
+        });
+      }
+      function drawFile(x, y, w, h) {
+        ctx.fillStyle = '#220033';
+        ctx.strokeStyle = '#0ff';
+        ctx.lineWidth = 2;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+        ctx.beginPath();
+        ctx.moveTo(x + w - 12, y);
+        ctx.lineTo(x + w - 12, y + 12);
+        ctx.lineTo(x + w, y + 12);
+        ctx.closePath();
+        ctx.fillStyle = '#333';
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = '#0ff';
+        ctx.fillText('↓', x + w/2 - 4, y + h/2 + 4);
+      }
+      function run() {
+        ctx.fillStyle = 'rgba(10,0,21,0.4)';
+        ctx.fillRect(0, 0, 280, 200);
+        files.forEach(function(f) {
+          f.y += f.speed;
+          if (f.y > 220) f.y = -50;
+          drawFile(f.x, f.y, f.w, f.h);
+        });
+        requestAnimationFrame(run);
+      }
+      run();
+    })();
+  </script>
+</body>
+</html>
